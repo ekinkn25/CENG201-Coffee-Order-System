@@ -1,4 +1,4 @@
 package datastructures;
 
-public class MyStack<T> {
+public class FoodQueue {
 }

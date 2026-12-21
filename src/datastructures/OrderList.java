@@ -1,4 +1,4 @@
 package datastructures;
 
-public class MyQueue<T> {
+public class OrderList {
 }

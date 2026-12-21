@@ -1,5 +1,15 @@
+import model.Order;
+
 public class Main {
     public static void main(String[] args) {
+        long now = System.currentTimeMillis();
+
+        Order newOrder1 = new Order(1, "Ekin", 5, 3, now - 10 * 60000);
+        Order newOrder2 = new Order(2, "Arda", 7, 2, now - 7 * 60000);
+        System.out.println(newOrder1);
+        System.out.println(newOrder2);
+        System.out.println(newOrder1.getWaitingMinutes(now));
+
         System.out.println("LinkedList:");
         runTask1Demo();
 
