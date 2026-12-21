@@ -2,6 +2,7 @@ import model.Order;
 
 public class Main {
     public static void main(String[] args) {
+        /* test kodları
         long now = System.currentTimeMillis();
 
         Order newOrder1 = new Order(1, "Ekin", 5, 3, now - 10 * 60000);
@@ -9,6 +10,8 @@ public class Main {
         System.out.println(newOrder1);
         System.out.println(newOrder2);
         System.out.println(newOrder1.getWaitingMinutes(now));
+
+         */
 
         System.out.println("LinkedList:");
         runTask1Demo();

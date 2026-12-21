@@ -1,8 +1,9 @@
 package model;
 
 public class FoodRequest {
+    // mutfağa giden adisyon kağıdı
     private int orderId;
-    private int foodRequestCount; //sum of order requests
+    private int foodRequestCount; // hazırlanacak ürünlerin sayısı
     private long requestTime;
 
     public FoodRequest(int orderId, int foodRequestCount, long requestTime) {

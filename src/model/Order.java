@@ -1,11 +1,12 @@
 package model;
 
 public class Order {
+    // bir müşterinin verdiği aktif sipariş kayıtları
     private int orderId;
     private String customerName;
     private int tableNumber;
     private int itemCount;
-    private long orderTime; // time when the order crated in milisecond
+    private long orderTime; // time when the order created in millisecond
 
     public Order(int orderId, String customerName, int tableNumber, int itemCount, long orderTime) {
         this.orderId = orderId;
@@ -43,6 +44,6 @@ public class Order {
 
     @Override
     public String toString() {
-        return "order id: " + orderId + ", customer name: " + customerName + ", table number: " + tableNumber + ", item count: " + itemCount + ", order time: " + orderTime;
+        return "order id: " + orderId + ", customer name: " + customerName + ", table number: " + tableNumber + ", item count: " + itemCount;
     }
 }

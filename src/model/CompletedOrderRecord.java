@@ -1,6 +1,7 @@
 package model;
 
 public class CompletedOrderRecord {
+    // bitirilen siparişlerin kaydı
     private int orderId;
     private String customerName;
     private long completionTime;
