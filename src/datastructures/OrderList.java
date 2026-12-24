@@ -8,9 +8,8 @@ public class OrderList {
     private int size;
 
     public void addOrder(Order o) {
-        // Singly formatında içine order alan linked list
         // gelen siparişi en sona ekler
-        // karmaşıklık -> O(1)
+        // O(1) -> çünkü tail sayesinde listeyi gezmeyiz
         Node<Order> newNode = new Node<>(o);
         if (head == null) {
             head = tail = newNode;
@@ -36,7 +35,8 @@ public class OrderList {
     }
 
     public Order findOrder(int id) {
-        // id'si verilmiş order'ın datası döndürülür eğer bu id'li görev yok ise null döndürülür
+        // id'si verilmiş order'ın datası döndürülür eğer bu id'li sipariş yok ise null döndürülür
+        // O(n)
         Node<Order> current = head;
         while (current != null) {
             if (current.data.getOrderId() == id) {
@@ -90,7 +90,7 @@ public class OrderList {
     }
 
     public Order[] toArray() {
-        // array şeklinde visualize edebilmek için
+        // Sonradan Task 4'da siparişleri bekleme süresine göre sıralayabilmek
         //O(n)
         Order[] result = new Order[size];
         int index = 0;
