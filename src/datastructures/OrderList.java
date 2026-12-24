@@ -74,6 +74,32 @@ public class OrderList {
             previous = current;
             current = current.next;
         }
-        return null; //bulunamadı ise
+        return null; //bulunamadı ise null döndürür
+    }
+
+    public int size() {
+        //size private yani burası getter gibi çalışır
+        // O(1)
+        return size;
+    }
+
+    public boolean isEmpty() {
+        // boş ise true döner
+        // O(1)
+        return (head == null);
+    }
+
+    public Order[] toArray() {
+        // array şeklinde visualize edebilmek için
+        //O(n)
+        Order[] result = new Order[size];
+        int index = 0;
+        Node<Order> current = head;
+        while (current != null) {
+            result[index] = current.data;
+            index++;
+            current = current.next;
+        }
+        return result;
     }
 }
