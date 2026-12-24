@@ -20,4 +20,21 @@ public class FoodQueue {
         size++;
     }
 
+    public FoodRequest dequeue() {
+        // queue boş ise direkt null döndürür, boş değil ise ilk baştaki listeyi çıkarır ve return eder
+        // O(1) -> front pointer'ı nedeniyle
+        Node<FoodRequest> removedNode;
+        if (front == null) {
+            return null;
+        } else {
+            removedNode = front;
+            front = front.next;
+            if (front == null) { //front'u ilerlettiğimizde artık liste bittiyse
+                rear = null;
+            }
+        }
+        size--;
+        return removedNode.data;
+
+    }
 }
