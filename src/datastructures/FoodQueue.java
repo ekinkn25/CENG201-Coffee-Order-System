@@ -54,4 +54,16 @@ public class FoodQueue {
         }
         System.out.println("Count of requests: " + size());
     }
+
+    public boolean isEmpty() { //O(1)
+        return (front == null);
+    }
+
+    public FoodRequest peek() {
+        //queue'nin ilk elemanına bakar
+        if (front == null) {
+            return null;
+        }
+        return front.data;
+    }
 }
