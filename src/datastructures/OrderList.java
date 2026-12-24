@@ -20,4 +20,18 @@ public class OrderList {
         }
         size++;
     }
+
+    public void printList() {
+        // this function prints list by visiting every node so it is O(n)
+        if (head == null) {
+            System.out.println("Order list is empty");
+        } else {
+            Node<Order> walker = head;
+            while (walker != null){
+                System.out.println(walker.data);
+                walker = walker.next;
+            }
+        }
+        System.out.println("Count of orders: " + size);
+    }
 }
