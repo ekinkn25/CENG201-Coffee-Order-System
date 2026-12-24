@@ -21,7 +21,7 @@ public class FoodQueue {
     }
 
     public FoodRequest dequeue() {
-        // queue boş ise direkt null döndürür, boş değil ise ilk baştaki listeyi çıkarır ve return eder
+        // queue boş ise direkt null döndürür, boş değil ise ilk baştaki isteği çıkarır ve return eder
         // O(1) -> front pointer'ı nedeniyle
         Node<FoodRequest> removedNode;
         if (front == null) {
@@ -35,6 +35,23 @@ public class FoodQueue {
         }
         size--;
         return removedNode.data;
+    }
 
+    public int size() { //O(1)
+        return size;
+    }
+
+    public void printQueue() {
+        // print etmek için tüm listeyi dolaşır -> O(n)
+        if (front == null) {
+            System.out.println("Queue is empty.");
+        } else {
+            Node<FoodRequest> current = front;
+            while (current != null) {
+                System.out.println(current.data);
+                current = current.next;
+            }
+        }
+        System.out.println("Count of requests: " + size());
     }
 }
