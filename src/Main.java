@@ -106,11 +106,31 @@ public class Main {
             System.out.println("Order #" + next.getOrderId() + " is ready! " + next.getFoodRequestCount() + " items prepared.");
         }
 
-
         System.out.println();
-
+        //3 tane food request gittikten sonraki queue'nin durumu
         System.out.println("Remaining Requests: ");
         queue.printQueue();
+        System.out.println();
+
+        //eğer tüm queue'yi boşaltırsak ve dequeue denersek ne olur ?
+        System.out.println("Emptying the queue:");
+        while (!queue.isEmpty()){
+            FoodRequest request = queue.dequeue();
+            System.out.println("Order #"+ request.getOrderId() + " is ready!");
+        }
+        queue.printQueue(); //boş queue çıkmalı
+        System.out.println();
+
+        //boş queue'yi dequeue ederek yazdığımız kodun çalışıp çalışmadığına bakıyoruz.
+        System.out.println("Dequeue from the empty queue:");
+        FoodRequest emptyResult = queue.dequeue();
+        if (emptyResult == null) {
+            System.out.println("Queue is empty.");
+        } else {
+            System.out.println("Order #" + emptyResult.getOrderId() + " is ready!");
+        }
+        System.out.println();
+
 
     }
 
