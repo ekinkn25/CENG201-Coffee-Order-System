@@ -1,4 +1,6 @@
+import datastructures.FoodQueue;
 import datastructures.OrderList;
+import model.FoodRequest;
 import model.Order;
 
 
@@ -10,7 +12,7 @@ public class Main {
 
         System.out.println();
 
-        System.out.println("Queue:");
+        System.out.println("=======  TASK 2: Food Queue (Queue):  =======");
         runTask2Demo();
 
         System.out.println();
@@ -63,7 +65,7 @@ public class Main {
         //order 1'i sildikten sonra findOrder metodu ile acaba sildik mi diye sorguluyoruz
         System.out.println("Searching for order 1: ");
         Order found1 = orderList1.findOrder(1);
-        if (found1 == null){
+        if (found1 == null) {
             System.out.println("Order 1 not found");
         } else {
             System.out.println("Found: " + found1);
@@ -82,7 +84,34 @@ public class Main {
     }
 
     private static void runTask2Demo() {
-        //task 2 is going to be written here
+        long now = System.currentTimeMillis();//şundan 10 dakika önce diyebilmek için
+
+        FoodQueue queue = new FoodQueue();
+
+        queue.enqueue(new FoodRequest(1, 2, now - 17 * 60000));
+        queue.enqueue(new FoodRequest(2, 4, now - 15 * 60000));
+        queue.enqueue(new FoodRequest(3, 3, now - 14 * 60000));
+        queue.enqueue(new FoodRequest(4, 1, now - 12 * 60000));
+        queue.enqueue(new FoodRequest(5, 1, now - 9 * 60000));
+        queue.enqueue(new FoodRequest(6, 2, now - 8 * 60000));
+        queue.enqueue(new FoodRequest(7, 3, now - 7 * 60000));
+        queue.enqueue(new FoodRequest(8, 4, now - 2 * 60000));
+
+        System.out.println(queue.size() + " food requests added.");
+        queue.printQueue();
+        System.out.println();
+
+        for (int i = 0; i < 3; i++) { //üç kere ayrı ayrı yapmamak için for döngüsüne aldım
+            FoodRequest next = queue.dequeue();
+            System.out.println("Order #" + next.getOrderId() + " is ready! " + next.getFoodRequestCount() + " items prepared.");
+        }
+
+
+        System.out.println();
+
+        System.out.println("Remaining Requests: ");
+        queue.printQueue();
+
     }
 
     private static void runTask3Demo() {

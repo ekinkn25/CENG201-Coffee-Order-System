@@ -26,6 +26,6 @@ public class FoodRequest {
 
     @Override
     public String toString() {
-        return "Food Request | #" + orderId + " order id, " + foodRequestCount + " items";
+        return "Food Request #" + orderId + " order id, " + foodRequestCount + " items";
     }
 }
