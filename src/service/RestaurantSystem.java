@@ -34,7 +34,7 @@ public class RestaurantSystem {
     }
 
     public void processFoodRequest() {
-        // O(n) -> (1) queue'den aldığımız isteği aktif listede bulma aşaması | (2) completed olup id ile araştırıp lsiteden çıkarma aşaması
+        // O(n) -> (1) queue'den aldığımız isteği aktif listede bulma aşaması | (2) completed olup id ile araştırıp listeden çıkarma aşaması
         long now = System.currentTimeMillis();
 
         FoodRequest nextRequest = foodQueue.dequeue(); // sıradaki isteği queue'den alırız
@@ -59,5 +59,29 @@ public class RestaurantSystem {
 
         System.out.println(">>> Processed request for Order #" + nextRequest.getOrderId() + " (" + customerName + "). Moved to completed records.");
 
+    }
+
+    // printOrders, printFoodQueue, printCompletedOrders -> O(n) -> baştan sona geziyorlar
+    public void printOrders() {
+        System.out.println("--- Active Orders (Linked List) ---");
+        orderList.printList();
+    }
+
+    public void printFoodQueue() {
+        System.out.println("--- Food Queue (Queue) ---");
+        foodQueue.printQueue();
+    }
+
+    public void printCompletedOrders() {
+        System.out.println("--- Completed Orders (Stack) ---");
+        completedStack.printStack();
+    }
+
+    public void printSystemState() {
+        printOrders();
+        System.out.println();
+        printFoodQueue();
+        System.out.println();
+        printCompletedOrders();
     }
 }
