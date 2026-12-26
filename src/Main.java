@@ -1,5 +1,7 @@
+import datastructures.CompletedOrderStack;
 import datastructures.FoodQueue;
 import datastructures.OrderList;
+import model.CompletedOrderRecord;
 import model.FoodRequest;
 import model.Order;
 
@@ -17,7 +19,7 @@ public class Main {
 
         System.out.println();
 
-        System.out.println("Stack:");
+        System.out.println("=======  TASK 3: Completed Order Stack (Stack):  =======");
         runTask3Demo();
 
         System.out.println();
@@ -114,9 +116,9 @@ public class Main {
 
         //eğer tüm queue'yi boşaltırsak ve dequeue denersek ne olur ?
         System.out.println("Emptying the queue:");
-        while (!queue.isEmpty()){
+        while (!queue.isEmpty()) {
             FoodRequest request = queue.dequeue();
-            System.out.println("Order #"+ request.getOrderId() + " is ready!");
+            System.out.println("Order #" + request.getOrderId() + " is ready!");
         }
         queue.printQueue(); //boş queue çıkmalı
         System.out.println();
@@ -135,7 +137,32 @@ public class Main {
     }
 
     private static void runTask3Demo() {
-        //task 3 is going to be written here
+        long now = System.currentTimeMillis(); //şuanki zamandan 10 dk önce diyebilmek için
+
+        CompletedOrderStack stack = new CompletedOrderStack();
+
+        stack.push(new CompletedOrderRecord(1, "Ekin", now - 10 * 60000));
+        stack.push(new CompletedOrderRecord(2, "Arda", now - 8 * 60000));
+        stack.push(new CompletedOrderRecord(3, "Ferda", now - 6 * 60000));
+        stack.push(new CompletedOrderRecord(4, "Aziz", now - 4 * 60000));
+        stack.push(new CompletedOrderRecord(5, "Alperen", now - 2 * 60000));
+
+        System.out.println(stack.size() + " records added.");
+        stack.printStack(); //tüm recordlar eklendiğindeki halini yazdırıyoruz
+        System.out.println();
+
+        System.out.println("Latest completed order (peek): " + stack.peek()); //stack'in en üstüne bakıp döndürüyoruz
+        System.out.println();
+
+        for (int i = 0; i < 2; i++) { //iki adet ayrı ayrı pop işlemleri yapmak yerine for döngüsünde yaptırıyoruz, stack olduğu için son eklenen ilk iki kayıt çıktı
+            CompletedOrderRecord poppedRecord = stack.pop();
+            System.out.println(">>> Popped: " + poppedRecord);
+        }
+        System.out.println();
+
+        System.out.println("Remaining records: "); //pop edildikten sonra geriye kalan stack
+        stack.printStack();
+
     }
 
     private static void runTask4Demo() {
