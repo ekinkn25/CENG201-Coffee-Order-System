@@ -1,5 +1,6 @@
 package service;
 
+import algorithms.OrderSorter;
 import datastructures.CompletedOrderStack;
 import datastructures.FoodQueue;
 import datastructures.OrderList;
@@ -83,5 +84,21 @@ public class RestaurantSystem {
         printFoodQueue();
         System.out.println();
         printCompletedOrders();
+    }
+
+    public void printSortedOrders(long now) {
+        Order[] orders = orderList.toArray(); // kopyasını aldık
+
+        if (orderList.isEmpty()) {
+            System.out.println("No active orders.");
+            return;
+        }
+
+        OrderSorter.sortByWaitingTime(orders, now);
+
+        System.out.println("--- Orders By Waiting Time (longest first) ---");
+        for (int i = 0; i < orders.length; i++) {
+            System.out.println((i + 1) + ". " + orders[i] + " ||| waiting time: " + orders[i].getWaitingMinutes(now) + " min");
+        }
     }
 }
