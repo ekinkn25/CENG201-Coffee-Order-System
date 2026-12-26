@@ -2,6 +2,12 @@ package datastructures;
 
 import model.CompletedOrderRecord;
 
+/*
+* kapanan şiparişleri tutar -> yani tamamlananlar + iptal edilenler
+* restorandaki karşılığı -> kasadaki fiş çivisi
+* kimin en son bittiyse onunki en üstte olması için stack kullanıldı
+*/
+
 public class CompletedOrderStack {
     private Node<CompletedOrderRecord> top; //stackin en üst kısmı
     private int size;

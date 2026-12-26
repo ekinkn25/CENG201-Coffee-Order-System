@@ -4,6 +4,7 @@ import datastructures.OrderList;
 import model.CompletedOrderRecord;
 import model.FoodRequest;
 import model.Order;
+import model.OrderStatus;
 
 
 public class Main {
@@ -86,7 +87,7 @@ public class Main {
     }
 
     private static void runTask2Demo() {
-        long now = System.currentTimeMillis();//şundan 10 dakika önce diyebilmek için
+        long now = System.currentTimeMillis();//şuandan 10 dakika önce diyebilmek için
 
         FoodQueue queue = new FoodQueue();
 
@@ -132,8 +133,6 @@ public class Main {
             System.out.println("Order #" + emptyResult.getOrderId() + " is ready!");
         }
         System.out.println();
-
-
     }
 
     private static void runTask3Demo() {
@@ -144,17 +143,17 @@ public class Main {
         stack.push(new CompletedOrderRecord(1, "Ekin", now - 10 * 60000));
         stack.push(new CompletedOrderRecord(2, "Arda", now - 8 * 60000));
         stack.push(new CompletedOrderRecord(3, "Ferda", now - 6 * 60000));
-        stack.push(new CompletedOrderRecord(4, "Aziz", now - 4 * 60000));
+        stack.push(new CompletedOrderRecord(4, "Aziz", now - 4 * 60000, OrderStatus.CANCELLED));
         stack.push(new CompletedOrderRecord(5, "Alperen", now - 2 * 60000));
 
         System.out.println(stack.size() + " records added.");
         stack.printStack(); //tüm recordlar eklendiğindeki halini yazdırıyoruz
         System.out.println();
 
-        System.out.println("Latest completed order (peek): " + stack.peek()); //stack'in en üstüne bakıp döndürüyoruz
+        System.out.println("Latest record (peek): " + stack.peek()); //stack'in en üstüne bakıp döndürüyoruz
         System.out.println();
 
-        for (int i = 0; i < 2; i++) { //iki adet ayrı ayrı pop işlemleri yapmak yerine for döngüsünde yaptırıyoruz, stack olduğu için son eklenen ilk iki kayıt çıktı
+        for (int i = 0; i < 2; i++) { //iki adet ayrı ayrı pop işlemleri yapmak yerine for döngüsünde yaptırıyoruz, stack olduğu için son eklenen iki kayıt ilk çıktı
             CompletedOrderRecord poppedRecord = stack.pop();
             System.out.println(">>> Popped: " + poppedRecord);
         }
@@ -162,7 +161,6 @@ public class Main {
 
         System.out.println("Remaining records: "); //pop edildikten sonra geriye kalan stack
         stack.printStack();
-
     }
 
     private static void runTask4Demo() {
