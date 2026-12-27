@@ -87,6 +87,7 @@ public class RestaurantSystem {
     }
 
     public void printSortedOrders(long now) {
+        // kopyasını aldığımız Order arrayini sıralıyoruz -> en kötü durumda O(n^2)
         Order[] orders = orderList.toArray(); // kopyasını aldık
 
         if (orderList.isEmpty()) {
