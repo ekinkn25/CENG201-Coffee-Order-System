@@ -5,27 +5,28 @@ import model.CompletedOrderRecord;
 import model.FoodRequest;
 import model.Order;
 import model.OrderStatus;
+import service.RestaurantSystem;
 
 
 public class Main {
     public static void main(String[] args) {
 
-        System.out.println("=======  TASK 1: Order List (LinkedList):  =======");
+        System.out.println("=======\\\\\\  TASK 1: Order List (LinkedList):  ///=======");
         runTask1Demo();
 
         System.out.println();
 
-        System.out.println("=======  TASK 2: Food Queue (Queue):  =======");
+        System.out.println("=======\\\\\\  TASK 2: Food Queue (Queue):  ///=======");
         runTask2Demo();
 
         System.out.println();
 
-        System.out.println("=======  TASK 3: Completed Order Stack (Stack):  =======");
+        System.out.println("=======\\\\\\  TASK 3: Completed Order Stack (Stack):  ///=======");
         runTask3Demo();
 
         System.out.println();
 
-        System.out.println("Sorting and integrated system:");
+        System.out.println("=======\\\\\\  TASK 4: Sorting and Integrated System:  ///=======");
         runTask4Demo();
     }
 
@@ -164,6 +165,53 @@ public class Main {
     }
 
     private static void runTask4Demo() {
-        //task 4 is going to be written here
+        long now = System.currentTimeMillis();
+
+        RestaurantSystem restaurantSystem = new RestaurantSystem();
+
+        // (1) order ekle -> garson geldi siparişinizi sordu ve sisteme siparişinizi girdi
+        // (2) orderlerı food requeste ekle -> adisyon kağıdı cihazından mutfağa gelen yemek istekleri
+        // (3) bitenleri stacke ekle -> kapanma sırasına göre fişleri fiş çivisine koyduk
+
+        // süreler bilerek karışık sıralı olsaydı insertion sort'un çalışıp çalışmadığını gözlemleyemezdik
+
+        restaurantSystem.addOrder(new Order(1, "Ekin", 5, 2, now - 12 * 60000));
+        restaurantSystem.addOrder(new Order(2, "Arda", 7, 1, now - 3 * 60000));
+        restaurantSystem.addOrder(new Order(3, "Akgul", 8, 3, now - 5 * 60000));
+        restaurantSystem.addOrder(new Order(4, "Gulce", 9, 5, now - 60000));
+        restaurantSystem.addOrder(new Order(5, "Alperen", 1, 1, now - 9 * 60000));
+        restaurantSystem.addOrder(new Order(6, "Arca", 2, 4, now - 18 * 60000));
+        restaurantSystem.addOrder(new Order(7, "Gokberk", 4, 2, now - 2 * 60000));
+        restaurantSystem.addOrder(new Order(8, "Ferhan", 3, 2, now - 7 * 60000));
+        restaurantSystem.addOrder(new Order(9, "Ada", 6, 3, now - 4 * 60000));
+        restaurantSystem.addOrder(new Order(10, "Aziz", 10, 5, now - 6 * 60000));
+
+        // istekler mutfağa ulaştığı sırayla eklendi (FIFO)
+        restaurantSystem.addFoodRequest(new FoodRequest(1, 2, now - 11 * 60000));
+        restaurantSystem.addFoodRequest(new FoodRequest(5, 1, now - 8 * 60000));
+        restaurantSystem.addFoodRequest(new FoodRequest(3, 3, now - 4 * 60000));
+        restaurantSystem.addFoodRequest(new FoodRequest(2, 1, now - 2 * 60000));
+        restaurantSystem.addFoodRequest(new FoodRequest(4, 5, now));
+
+        restaurantSystem.addCompletedOrder(new CompletedOrderRecord(101, "Selin", now - 30 * 60000));
+        restaurantSystem.addCompletedOrder(new CompletedOrderRecord(102, "Mert", now - 20 * 60000, OrderStatus.CANCELLED));
+
+        System.out.println("Initial system state: ");
+        restaurantSystem.printSystemState();
+        System.out.println();
+
+        System.out.println("Processing 4 food requests: "); // mutfak 4 tane yemeği yaptı
+        for (int i = 0; i < 4; i++) {
+            restaurantSystem.processFoodRequest();
+        }
+        System.out.println();
+
+        // 4 işlem sonrası: sipariş 10-4=6 -> istek 5-4=1 -> kayıt 2+4=6
+        // 4 tane food request yapıldıktan sonraki queue, linked list, stack durumları
+        System.out.println("Final system state: ");
+        restaurantSystem.printSystemState();
+        System.out.println();
+
+        restaurantSystem.printSortedOrders(now); // şuan food order'ı daha yapılmamış en çok beklemiş müşteriden en az beklemiş müşteriye doğru insertion sort kullanarak sıralar
     }
 }
