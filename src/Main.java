@@ -213,5 +213,20 @@ public class Main {
         System.out.println();
 
         restaurantSystem.printSortedOrders(now); // şuan food order'ı daha yapılmamış en çok beklemiş müşteriden en az beklemiş müşteriye doğru insertion sort kullanarak sıralar
+
+        System.out.println();
+        System.out.println("Cancelling a order: ");
+        restaurantSystem.cancelOrder(4);
+        System.out.println();
+
+        System.out.println("Cancelling an order that doesn't exists: ");
+        restaurantSystem.cancelOrder(99); //olmayan bir order'ı cancel ediyoruz
+        System.out.println();
+
+        System.out.println("Processing the next request (order was cancelled): ");
+        restaurantSystem.processFoodRequest();
+        System.out.println();
+
+        restaurantSystem.printSystemState();
     }
 }

@@ -7,6 +7,7 @@ import datastructures.OrderList;
 import model.CompletedOrderRecord;
 import model.FoodRequest;
 import model.Order;
+import model.OrderStatus;
 
 public class RestaurantSystem {
     private OrderList orderList; //kayıtlı siparişler
@@ -32,6 +33,21 @@ public class RestaurantSystem {
     public void addCompletedOrder(CompletedOrderRecord record) {
         // kapanan sipariş(completed ya da cancelled) -> kayıt stack'in en üstüne konulur -> O(1) top olduğu için
         completedStack.push(record);
+    }
+
+    public void cancelOrder(int id) {
+        // sipariş listede arar (O(n))
+        Order cancelled = orderList.removeOrder(id); //silinen siparişi döndürüyor
+        if (cancelled == null) {
+            // eğer cancel etmek istediğimiz bu id'li sipariş bulunamazsa
+            System.out.println("Order #" + id + " is not found.");
+            return;
+        }
+
+        long now = System.currentTimeMillis();
+        completedStack.push(new CompletedOrderRecord(id, cancelled.getCustomerName(), now, OrderStatus.CANCELLED));
+
+        System.out.println("Order #" + id + " is cancelled.");
     }
 
     public void processFoodRequest() {
